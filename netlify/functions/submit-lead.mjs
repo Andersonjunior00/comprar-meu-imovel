@@ -5,14 +5,12 @@
 // RECAPTCHA_SECRET_KEY do site (nunca no código nem na página pública).
 
 const FORM_URL =
-  "https://docs.google.com/forms/d/e/1FAIpQLSfIFlHsUvPn2j_PmBIwkA9xEaISYfskVVAsRf81uN2Y8s_o0Q/formResponse";
+  "https://docs.google.com/forms/d/e/1FAIpQLSdOQwzopwMF-Cb03JEmfIChpEpImiefo3ApcQlGCIiVSapbPg/formResponse";
 
 const ENTRY = {
-  nome: "entry.1651690178",
-  trabalho: "entry.1962909317",
-  renda: "entry.1674620881",
-  entrada: "entry.547805922",
-  valorEntrada: "entry.1366790981",
+  nome: "entry.1220430644",
+  nascimento: "entry.1491649322",
+  email: "entry.442604726",
 };
 
 const json = (obj, status) =>
@@ -58,12 +56,8 @@ export default async (req) => {
   // 2) Repassa as respostas para o Google Forms
   const body = new URLSearchParams();
   body.append(ENTRY.nome, (data.nome || "").toString().slice(0, 200));
-  body.append(ENTRY.trabalho, (data.trabalho || "").toString().slice(0, 100));
-  body.append(ENTRY.renda, (data.renda || "").toString().slice(0, 100));
-  body.append(ENTRY.entrada, (data.entrada || "").toString().slice(0, 100));
-  if (data.valorEntrada) {
-    body.append(ENTRY.valorEntrada, data.valorEntrada.toString().slice(0, 100));
-  }
+  body.append(ENTRY.nascimento, (data.nascimento || "").toString().slice(0, 20));
+  body.append(ENTRY.email, (data.email || "").toString().slice(0, 200));
 
   try {
     await fetch(FORM_URL, {

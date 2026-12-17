@@ -10,6 +10,23 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+    <!-- Meta Pixel Code -->
+    <script>
+      !function(f,b,e,v,n,t,s)
+      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+      n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t,s)}(window, document,'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', '1684954909996762');
+      fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+      src="https://www.facebook.com/tr?id=1684954909996762&ev=PageView&noscript=1"
+    /></noscript>
+    <!-- End Meta Pixel Code -->
     <style>
       :root{
         --navy-950:#071120;
@@ -112,7 +129,7 @@
       .field-wrap{margin-left:36px}
       @media (max-width:420px){ .field-wrap,.q-hint{margin-left:0} }
 
-      input[type="text"],input[type="tel"]{
+      input[type="text"],input[type="tel"],input[type="email"]{
         width:100%;background:var(--field);border:1.5px solid var(--field-border);
         border-radius:14px;color:#fff;font:inherit;font-size:16px;font-weight:600;
         padding:14px 16px;min-height:52px;outline:none;transition:border-color .15s, box-shadow .15s;
@@ -120,38 +137,6 @@
       input::placeholder{color:var(--muted-2);font-weight:500}
       input:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(201,168,106,.18)}
       input.invalid{border-color:var(--error);box-shadow:0 0 0 4px rgba(255,138,122,.14)}
-
-      .money{position:relative}
-      .money span{
-        position:absolute;left:16px;top:50%;transform:translateY(-50%);
-        font-weight:800;color:var(--gold-2);font-size:15px;pointer-events:none;
-      }
-      .money input{padding-left:48px}
-
-      .options{display:grid;gap:10px}
-      .options.two{grid-template-columns:1fr 1fr}
-      @media (max-width:420px){ .options.two{grid-template-columns:1fr} }
-      .opt{
-        display:flex;align-items:center;gap:12px;cursor:pointer;
-        background:var(--field);border:1.5px solid var(--field-border);
-        border-radius:14px;padding:14px 16px;min-height:56px;
-        font-size:15px;font-weight:700;line-height:1.35;color:#e7ebf2;
-        transition:border-color .15s, background .15s;
-      }
-      .opt input[type="radio"]{
-        appearance:auto;-webkit-appearance:radio;
-        width:20px;height:20px;min-height:20px;flex:0 0 20px;margin:0;
-        accent-color:var(--gold);cursor:pointer;
-      }
-      .opt:has(input:checked){border-color:var(--gold);background:rgba(201,168,106,.12)}
-      .opt:has(input:focus-visible){box-shadow:0 0 0 4px rgba(201,168,106,.22)}
-      .opt small{display:block;font-weight:500;color:var(--muted);font-size:12.5px;margin-top:2px}
-
-      .entrada-valor{margin:16px 0 0 36px}
-      @media (max-width:420px){ .entrada-valor{margin-left:0} }
-      .entrada-valor[hidden]{display:none}
-      .sub-label{display:block;font-size:15px;font-weight:800;line-height:1.35;margin-bottom:8px}
-      .entrada-valor .error-msg{margin-left:0}
 
       .error-msg{display:none;font-size:13px;font-weight:700;color:var(--error);margin:8px 0 0 36px;line-height:1.4}
       @media (max-width:420px){ .error-msg{margin-left:0} }
@@ -223,7 +208,7 @@
       </div>
 
       <h1>Descubra se você já pode <em>comprar seu imóvel</em></h1>
-      <p class="lead">Responda <strong>4 perguntas rápidas</strong> — leva menos de 1 minuto. Com suas respostas, eu já faço sua simulação e te chamo no WhatsApp com as opções que cabem no seu bolso, incluindo <strong>Minha Casa Minha Vida e FGTS</strong>.</p>
+      <p class="lead">Preencha <strong>seus dados</strong> — leva menos de 1 minuto. Com eles, eu já preparo sua simulação e te chamo no WhatsApp com as opções que cabem no seu bolso, incluindo <strong>Minha Casa Minha Vida e FGTS</strong>.</p>
 
       <div class="perks" aria-label="Vantagens">
         <span class="perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Simulação gratuita</span>
@@ -234,78 +219,35 @@
       <form class="card" id="leadForm" novalidate>
         <div class="progress-head">
           <span class="progress-label">Suas respostas</span>
-          <span class="progress-count" id="progressCount">0 de 4 respondidas</span>
+          <span class="progress-count" id="progressCount">0 de 3 respondidas</span>
         </div>
         <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
 
-        <!-- 1 · Nome -->
+        <!-- 1 · Nome completo -->
         <fieldset id="q1">
-          <legend class="q-label"><span class="q-num">1</span> Qual é o seu nome?</legend>
+          <legend class="q-label"><span class="q-num">1</span> Qual é o seu nome completo?</legend>
           <div class="field-wrap">
-            <input type="text" id="nome" name="nome" autocomplete="name" placeholder="Ex.: Maria Silva" />
+            <input type="text" id="nome" name="nome" autocomplete="name" placeholder="Ex.: Maria da Silva" />
           </div>
-          <p class="error-msg" id="err-nome">Me conta seu nome pra eu te chamar direito no WhatsApp.</p>
+          <p class="error-msg" id="err-nome">Me passa seu nome completo pra eu te chamar direito no WhatsApp.</p>
         </fieldset>
 
-        <!-- 2 · Trabalho -->
+        <!-- 2 · Data de nascimento -->
         <fieldset id="q2">
-          <legend class="q-label"><span class="q-num">2</span> Você trabalha registrado ou autônomo?</legend>
-          <p class="q-hint">Isso muda a forma de comprovar renda no financiamento — os dois conseguem comprar.</p>
-          <div class="field-wrap options two" role="radiogroup" aria-label="Tipo de trabalho">
-            <label class="opt">
-              <input type="radio" id="trab-registrado" name="trabalho" value="Registrado" />
-              <span>Registrado<small>Carteira assinada (CLT)</small></span>
-            </label>
-            <label class="opt">
-              <input type="radio" id="trab-autonomo" name="trabalho" value="Autônomo" />
-              <span>Autônomo<small>Por conta própria / MEI</small></span>
-            </label>
+          <legend class="q-label"><span class="q-num">2</span> Qual é a sua data de nascimento?</legend>
+          <div class="field-wrap">
+            <input type="tel" id="nascimento" name="nascimento" inputmode="numeric" autocomplete="bday" placeholder="DD/MM/AAAA" aria-label="Data de nascimento" />
           </div>
-          <p class="error-msg">Escolha uma opção pra continuar.</p>
+          <p class="error-msg" id="err-nascimento">Confere a data — precisa estar no formato DD/MM/AAAA.</p>
         </fieldset>
 
-        <!-- 3 · Renda -->
+        <!-- 3 · Email -->
         <fieldset id="q3">
-          <legend class="q-label"><span class="q-num">3</span> Qual é a sua renda bruta?</legend>
-          <p class="q-hint">Pode ser só sua ou somada com quem vai comprar junto (cônjuge, por exemplo). Valor aproximado já ajuda.</p>
-          <div class="field-wrap money">
-            <span aria-hidden="true">R$</span>
-            <input type="tel" id="renda" name="renda" inputmode="numeric" autocomplete="off" placeholder="0,00" aria-label="Renda bruta mensal em reais" />
+          <legend class="q-label"><span class="q-num">3</span> Qual é o seu e-mail?</legend>
+          <div class="field-wrap">
+            <input type="email" id="email" name="email" autocomplete="email" inputmode="email" placeholder="Digite seu melhor e-mail" />
           </div>
-          <p class="error-msg">Me passa um valor aproximado — é ele que define quanto o banco libera pra você.</p>
-        </fieldset>
-
-        <!-- 4 · Entrada / FGTS -->
-        <fieldset id="q4">
-          <legend class="q-label"><span class="q-num">4</span> Você possui algum valor de entrada ou FGTS?</legend>
-          <p class="q-hint">Entrada e FGTS reduzem o valor financiado e deixam a parcela menor. Sem entrada, a gente vê as opções mesmo assim.</p>
-          <div class="field-wrap options" role="radiogroup" aria-label="Entrada ou FGTS">
-            <label class="opt">
-              <input type="radio" id="ent-entrada" name="entrada" value="Sim, tenho valor de entrada" />
-              <span>Sim, tenho valor de entrada</span>
-            </label>
-            <label class="opt">
-              <input type="radio" id="ent-fgts" name="entrada" value="Sim, tenho FGTS" />
-              <span>Sim, tenho FGTS</span>
-            </label>
-            <label class="opt">
-              <input type="radio" id="ent-dois" name="entrada" value="Tenho os dois" />
-              <span>Tenho os dois</span>
-            </label>
-            <label class="opt">
-              <input type="radio" id="ent-nenhum" name="entrada" value="Não tenho nenhum" />
-              <span>Não tenho nenhum</span>
-            </label>
-          </div>
-          <div class="entrada-valor" id="entradaValorWrap" hidden>
-            <label class="sub-label" for="valorEntrada">Qual o valor da entrada?</label>
-            <div class="money">
-              <span aria-hidden="true">R$</span>
-              <input type="tel" id="valorEntrada" name="valorEntrada" inputmode="numeric" autocomplete="off" placeholder="0,00" aria-label="Valor da entrada em reais" />
-            </div>
-            <p class="error-msg" id="err-valor-entrada">Me passa o valor que você tem de entrada — pode ser aproximado.</p>
-          </div>
-          <p class="error-msg">Escolha uma opção pra continuar.</p>
+          <p class="error-msg" id="err-email">Confere o e-mail — parece que falta alguma coisa nele.</p>
         </fieldset>
 
         <div class="captcha-wrap">
@@ -328,9 +270,9 @@
       <section class="how" aria-label="Como funciona">
         <h2>Como funciona</h2>
         <ol>
-          <li><span class="n">01</span><p><strong>Você responde</strong> as 4 perguntas aqui — menos de 1 minuto.</p></li>
+          <li><span class="n">01</span><p><strong>Você preenche</strong> seus dados aqui — menos de 1 minuto.</p></li>
           <li><span class="n">02</span><p><strong>Cai no meu WhatsApp</strong> — é só enviar a mensagem pra gente conversar.</p></li>
-          <li><span class="n">03</span><p><strong>Eu faço sua simulação</strong> e te mostro os imóveis que cabem na sua renda.</p></li>
+          <li><span class="n">03</span><p><strong>Eu faço sua simulação</strong> e te mostro os imóveis que cabem no seu bolso.</p></li>
         </ol>
       </section>
 
@@ -352,21 +294,18 @@
     <script>
       (function () {
         var SUBMIT_URL = "/.netlify/functions/submit-lead";
-        var FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSfIFlHsUvPn2j_PmBIwkA9xEaISYfskVVAsRf81uN2Y8s_o0Q/formResponse";
+        var FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdOQwzopwMF-Cb03JEmfIChpEpImiefo3ApcQlGCIiVSapbPg/formResponse";
         var ENTRY = {
-          nome: "entry.1651690178",
-          trabalho: "entry.1962909317",
-          renda: "entry.1674620881",
-          entrada: "entry.547805922",
-          valorEntrada: "entry.1366790981"
+          nome: "entry.1220430644",
+          nascimento: "entry.1491649322",
+          email: "entry.442604726"
         };
         var WA_NUMBER = "5512981832170";
 
         var form = document.getElementById("leadForm");
         var nomeInput = document.getElementById("nome");
-        var rendaInput = document.getElementById("renda");
-        var valorEntradaInput = document.getElementById("valorEntrada");
-        var entradaValorWrap = document.getElementById("entradaValorWrap");
+        var nascimentoInput = document.getElementById("nascimento");
+        var emailInput = document.getElementById("email");
         var submitBtn = document.getElementById("submitBtn");
         var submitLabel = document.getElementById("submitLabel");
         var progressFill = document.getElementById("progressFill");
@@ -376,123 +315,74 @@
         var overlayName = document.getElementById("overlayName");
         var sending = false;
 
-        function selected(name) {
-          var el = form.querySelector('input[name="' + name + '"]:checked');
-          return el ? el.value : "";
+        /* ---- Validações ---- */
+        function nomeValido() {
+          var partes = nomeInput.value.trim().split(/\s+/).filter(Boolean);
+          return partes.length >= 2 && nomeInput.value.replace(/\s/g, "").length >= 5;
+        }
+        function nascimentoValido() {
+          var m = nascimentoInput.value.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+          if (!m) return false;
+          var dia = parseInt(m[1], 10), mes = parseInt(m[2], 10), ano = parseInt(m[3], 10);
+          if (ano < 1900) return false;
+          var data = new Date(ano, mes - 1, dia);
+          if (data.getFullYear() !== ano || data.getMonth() !== mes - 1 || data.getDate() !== dia) return false;
+          return data <= new Date();
+        }
+        function emailValido() {
+          return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailInput.value.trim());
         }
 
-        /* ---- Máscara em reais enquanto digita (renda e valor da entrada) ---- */
-        function applyMoneyMask(input) {
-          var digits = input.value.replace(/\D/g, "").slice(0, 9);
-          if (!digits) { input.value = ""; return; }
-          var cents = parseInt(digits, 10);
-          var reais = Math.floor(cents / 100);
-          var cent = cents % 100;
-          input.value = reais.toLocaleString("pt-BR") + "," + (cent < 10 ? "0" : "") + cent;
-        }
-        rendaInput.addEventListener("input", function () {
-          applyMoneyMask(rendaInput);
-          updateProgress();
+        /* ---- Máscara DD/MM/AAAA enquanto digita ---- */
+        nascimentoInput.addEventListener("input", function () {
+          var d = nascimentoInput.value.replace(/\D/g, "").slice(0, 8);
+          if (d.length > 4) d = d.slice(0, 2) + "/" + d.slice(2, 4) + "/" + d.slice(4);
+          else if (d.length > 2) d = d.slice(0, 2) + "/" + d.slice(2);
+          nascimentoInput.value = d;
         });
-        valorEntradaInput.addEventListener("input", function () {
-          applyMoneyMask(valorEntradaInput);
-          valorEntradaInput.classList.remove("invalid");
-          document.getElementById("err-valor-entrada").classList.remove("show");
-        });
-
-        function rendaDisplay() {
-          return rendaInput.value ? "R$ " + rendaInput.value : "";
-        }
-        function valorEntradaDisplay() {
-          return valorEntradaInput.value ? "R$ " + valorEntradaInput.value : "";
-        }
-
-        /* ---- Campo do valor da entrada: só aparece com entrada em dinheiro ---- */
-        function entradaNeedsValue() {
-          var v = selected("entrada");
-          return v === "Sim, tenho valor de entrada" || v === "Tenho os dois";
-        }
-        function syncEntradaValor() {
-          var show = entradaNeedsValue();
-          entradaValorWrap.hidden = !show;
-          if (!show) {
-            valorEntradaInput.classList.remove("invalid");
-            document.getElementById("err-valor-entrada").classList.remove("show");
-          }
-        }
 
         /* ---- Progresso ---- */
-        function answered() {
-          var n = 0;
-          if (nomeInput.value.trim().length >= 2) n++;
-          if (selected("trabalho")) n++;
-          if (rendaInput.value.replace(/\D/g, "").length > 0) n++;
-          if (selected("entrada")) n++;
-          return n;
-        }
         function markDone(id, done) {
           document.getElementById(id).classList.toggle("q-done", !!done);
         }
         function updateProgress() {
-          var n = answered();
-          progressFill.style.width = (n * 25) + "%";
-          progressCount.textContent = n + " de 4 respondidas";
-          markDone("q1", nomeInput.value.trim().length >= 2);
-          markDone("q2", !!selected("trabalho"));
-          markDone("q3", rendaInput.value.replace(/\D/g, "").length > 0);
-          markDone("q4", !!selected("entrada"));
+          var n = 0;
+          if (nomeValido()) n++;
+          if (nascimentoValido()) n++;
+          if (emailValido()) n++;
+          progressFill.style.width = (n * 100 / 3) + "%";
+          progressCount.textContent = n + " de 3 respondidas";
+          markDone("q1", nomeValido());
+          markDone("q2", nascimentoValido());
+          markDone("q3", emailValido());
         }
-        nomeInput.addEventListener("input", function () {
-          nomeInput.classList.remove("invalid");
-          document.getElementById("err-nome").classList.remove("show");
-          updateProgress();
+        [nomeInput, nascimentoInput, emailInput].forEach(function (input) {
+          input.addEventListener("input", function () {
+            input.classList.remove("invalid");
+            var err = document.getElementById("err-" + input.id);
+            if (err) err.classList.remove("show");
+            updateProgress();
+          });
         });
-        form.addEventListener("change", function (e) {
-          if (e.target && e.target.type === "radio") {
-            var fs = e.target.closest("fieldset");
-            if (fs) fs.classList.remove("invalid");
-          }
-          syncEntradaValor();
-          updateProgress();
-        });
-        syncEntradaValor();
         updateProgress();
 
-        /* ---- Validação ---- */
         function validate() {
+          var checks = [
+            { input: nomeInput, ok: nomeValido() },
+            { input: nascimentoInput, ok: nascimentoValido() },
+            { input: emailInput, ok: emailValido() }
+          ];
           var firstBad = null;
-          if (nomeInput.value.trim().length < 2) {
-            nomeInput.classList.add("invalid");
-            document.getElementById("err-nome").classList.add("show");
-            firstBad = firstBad || nomeInput;
-          }
-          if (!selected("trabalho")) {
-            document.getElementById("q2").classList.add("invalid");
-            firstBad = firstBad || document.getElementById("q2");
-          }
-          if (rendaInput.value.replace(/\D/g, "").length === 0) {
-            rendaInput.classList.add("invalid");
-            document.getElementById("q3").classList.add("invalid");
-            firstBad = firstBad || rendaInput;
-          } else {
-            document.getElementById("q3").classList.remove("invalid");
-          }
-          rendaInput.addEventListener("input", function () {
-            rendaInput.classList.remove("invalid");
-            document.getElementById("q3").classList.remove("invalid");
-          }, { once: true });
-          if (!selected("entrada")) {
-            document.getElementById("q4").classList.add("invalid");
-            firstBad = firstBad || document.getElementById("q4");
-          }
-          if (entradaNeedsValue() && valorEntradaInput.value.replace(/\D/g, "").length === 0) {
-            valorEntradaInput.classList.add("invalid");
-            document.getElementById("err-valor-entrada").classList.add("show");
-            firstBad = firstBad || valorEntradaInput;
-          }
+          checks.forEach(function (c) {
+            if (!c.ok) {
+              c.input.classList.add("invalid");
+              document.getElementById("err-" + c.input.id).classList.add("show");
+              firstBad = firstBad || c.input;
+            }
+          });
           if (firstBad) {
             firstBad.scrollIntoView({ behavior: "smooth", block: "center" });
-            if (firstBad.focus) { try { firstBad.focus({ preventScroll: true }); } catch (e) {} }
+            try { firstBad.focus({ preventScroll: true }); } catch (e) {}
             return false;
           }
           return true;
@@ -521,13 +411,11 @@
 
         /* Envio direto ao Google Forms (reserva, caso a função do site
            esteja fora do ar) */
-        function saveDirect(nome, trabalho, renda, entrada, valorEntrada) {
+        function saveDirect(nome, nascimento, email) {
           var body = new URLSearchParams();
           body.append(ENTRY.nome, nome);
-          body.append(ENTRY.trabalho, trabalho);
-          body.append(ENTRY.renda, renda);
-          body.append(ENTRY.entrada, entrada);
-          if (valorEntrada) body.append(ENTRY.valorEntrada, valorEntrada);
+          body.append(ENTRY.nascimento, nascimento);
+          body.append(ENTRY.email, email);
           try {
             return fetch(FORM_URL, {
               method: "POST",
@@ -555,10 +443,8 @@
           sending = true;
 
           var nome = nomeInput.value.trim();
-          var trabalho = selected("trabalho");
-          var renda = rendaDisplay();
-          var entrada = selected("entrada");
-          var valorEntrada = entradaNeedsValue() ? valorEntradaDisplay() : "";
+          var nascimento = nascimentoInput.value.trim();
+          var email = emailInput.value.trim();
 
           submitBtn.disabled = true;
           submitLabel.textContent = "Enviando suas respostas…";
@@ -571,10 +457,8 @@
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
               nome: nome,
-              trabalho: trabalho,
-              renda: renda,
-              entrada: entrada,
-              valorEntrada: valorEntrada,
+              nascimento: nascimento,
+              email: email,
               captchaToken: token
             })
           }).then(function (res) {
@@ -584,10 +468,12 @@
               return { res: res, data: data };
             });
           }).catch(function () { return { fallback: true }; }).then(function (out) {
-            if (out.fallback) { return saveDirect(nome, trabalho, renda, entrada, valorEntrada); }
+            if (out.fallback) { return saveDirect(nome, nascimento, email); }
             if (!out.res.ok || !out.data.ok) { throw new Error((out.data && out.data.error) || "send_failed"); }
             return null;
           }).then(function () {
+            /* Evento de lead do pixel (sem dados pessoais) */
+            if (window.fbq) fbq("track", "Lead");
             goWhatsApp(nome);
           }).catch(function (err) {
             sending = false;
